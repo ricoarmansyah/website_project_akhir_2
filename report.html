@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>SAMAS — Buat Aduan</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><a href="index.html">SAMAS</a></div>
+      <nav class="main-nav">
+        <a href="index.html">Beranda</a>
+        <a href="about.html">Tentang</a>
+        <a href="report.html">Buat Aduan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Buat Aduan</h1>
+      <p class="lead">Isi form di bawah, unggah foto bila perlu, lalu tekan Kirim Aduan. Anda akan mendapatkan nomor tiket untuk pelacakan.</p>
+
+      <form id="complaintForm" class="form-grid">
+        <div class="col-left">
+          <label>Nama (opsional)</label>
+          <input id="name" name="name" placeholder="Nama atau anonim">
+
+          <label style="margin-top:10px">Kontak (HP / Email)</label>
+          <input id="contact" name="contact" placeholder="0812xxxx / email@example.com">
+
+          <label style="margin-top:10px">Kategori</label>
+          <select id="category" name="category">
+            <option value="kebersihan">Kebersihan</option>
+            <option value="infrastruktur">Infrastruktur</option>
+            <option value="keamanan">Keamanan</option>
+            <option value="pelayanan">Pelayanan Publik</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+
+          <label style="margin-top:10px">Deskripsi</label>
+          <textarea id="description" name="description" placeholder="Jelaskan kronologi, lokasi, bukti..."></textarea>
+        </div>
+
+        <aside class="col-right card">
+          <label>Lokasi</label>
+          <input id="location" placeholder="Alamat, RT/RW atau koordinat">
+          <button type="button" id="useGeo" class="btn ghost" style="margin-top:8px">Gunakan Lokasi Saya</button>
+
+          <label style="margin-top:12px">Foto / Bukti (opsional)</label>
+          <div id="filePreview" class="file-preview">Tidak ada foto</div>
+          <input id="photo" type="file" accept="image/*" style="margin-top:8px">
+
+          <label style="margin-top:12px">Prioritas</label>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn ghost" data-priority="normal">Normal</button>
+            <button type="button" class="btn ghost" data-priority="urgent">Urgent</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <button id="submitBtn" class="btn">Kirim Aduan</button>
+            <button id="resetBtn" type="button" class="btn ghost" style="margin-left:8px">Reset</button>
+          </div>
+
+          <div id="formResult" style="margin-top:12px"></div>
+        </aside>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><small>© <span id="year3"></span> SAMAS</small></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

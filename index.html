@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>SAMAS — Beranda</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><a href="index.html">SAMAS</a></div>
+      <nav class="main-nav">
+        <a href="index.html">Beranda</a>
+        <a href="about.html">Tentang</a>
+        <a href="report.html">Buat Aduan</a>
+        <a href="#" id="openAdmin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div class="hero-left">
+        <h1>Selamat Datang di SAMAS</h1>
+        <p>Platform sederhana untuk melaporkan masalah lingkungan, layanan publik, dan hal lain yang perlu perhatian instansi setempat.</p>
+        <div class="hero-cta">
+          <a class="btn" href="report.html">Buat Aduan Sekarang</a>
+          <div class="quick-track">
+            <input id="quickTicket" placeholder="Masukkan nomor tiket (contoh: SAMAS-20250928-123)" />
+            <button id="quickTrackBtn" class="btn ghost">Lacak</button>
+          </div>
+          <div id="quickTrackResult" class="small text-muted"></div>
+        </div>
+      </div>
+      <aside class="hero-right">
+        <div class="right-card">
+          <h3>Statistik Singkat</h3>
+          <div class="stats-grid">
+            <div class="stat">
+              <div id="statTotal" class="num">0</div>
+              <div class="label">Aduan Total</div>
+            </div>
+            <div class="stat">
+              <div id="statDone" class="num">0</div>
+              <div class="label">Aduan Selesai</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="cards" aria-label="Rekomendasi">
+      <div class="card">
+        <h3>Mudah Digunakan</h3>
+        <p>Isi form, unggah bukti, dan dapatkan nomor tiket untuk pelacakan.</p>
+      </div>
+      <div class="card">
+        <h3>Transparan</h3>
+        <p>Pelapor dapat melihat status aduan dengan nomor tiket.</p>
+      </div>
+      <div class="card">
+        <h3>Terbuka untuk Warga</h3>
+        <p>Dirancang untuk semua lapisan masyarakat, mudah diakses lewat HP atau PC.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Contoh Aduan Terbaru</h2>
+      <div id="recentList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> SAMAS — Sistem Aduan Masyarakat • support@samas.id</small>
+    </div>
+  </footer>
+
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content card">
+      <h3>Panel Admin (Demo)</h3>
+      <div id="adminControls">
+        <button id="clearData" class="btn ghost">Hapus Semua Data Demo</button>
+      </div>
+      <div style="margin-top:12px">
+        <h4>Daftar Aduan</h4>
+        <div id="adminList" style="max-height:300px;overflow:auto"></div>
+      </div>
+      <div style="text-align:right;margin-top:10px">
+        <button id="closeAdmin" class="btn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
